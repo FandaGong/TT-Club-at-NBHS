@@ -2707,7 +2707,8 @@ body:not([data-theme]) .almanac {
 /* ── Admin: tab strip, dashboard banner, tool index ── */
 .almanac .alm-tabstrip {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   border: 1px solid var(--ink);
 }
 .almanac .alm-tabstrip button {
@@ -2724,6 +2725,21 @@ body:not([data-theme]) .almanac {
 .almanac .alm-tabstrip button:hover { background: var(--paper-2); transform: none; filter: none; }
 .almanac .alm-tabstrip button.is-active { background: var(--alm-invert-bg); color: var(--alm-invert-fg); }
 .almanac .alm-tabstrip button.is-active:hover { background: var(--alm-invert-bg); }
+
+/* Discreet admin-login toggle: invisible until hovered/focused (or while active) */
+.almanac .alm-admin-toggle-row { display: flex; justify-content: center; margin-top: 1.25rem; }
+.almanac .alm-admin-toggle {
+  background: none; border: none; cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 0.35rem 0.6rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.almanac .alm-admin-toggle:hover,
+.almanac .alm-admin-toggle:focus-visible,
+.almanac .alm-admin-toggle.is-active { opacity: 0.75; }
 
 .almanac .alm-banner {
   display: flex; flex-wrap: wrap; gap: 1rem;

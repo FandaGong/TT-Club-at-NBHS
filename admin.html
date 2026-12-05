@@ -26,7 +26,7 @@
             <div>
                 <p id="pageKicker" class="alm-kicker">Club administration</p>
                 <h1 id="pageTitle" class="alm-display alm-display--md mt-3">Login</h1>
-                <p id="pageSubtitle" class="alm-lede mt-4">Log in as an admin to manage club stats and data, or as a standard user to view your profile.</p>
+                <p id="pageSubtitle" class="alm-lede mt-4">Log in to view your profile and club tools, or create an account.</p>
             </div>
         </header>
 
@@ -34,12 +34,11 @@
         <div id="loginContainer" class="alm-block alm-panel" style="max-width:42rem;margin-left:auto;margin-right:auto;">
             <div class="alm-rule-head" style="flex-direction:column;align-items:flex-start;gap:0.3rem;">
                 <h2 id="authPanelTitle" class="alm-section-title" style="font-size:1.3rem;">Account Access</h2>
-                <p id="authPanelSubtitle" class="alm-mh-date">Admin access is login-only. Standard user login and account creation are available here.</p>
+                <p id="authPanelSubtitle" class="alm-mh-date">Log in to your account, or request a new one.</p>
             </div>
 
             <div class="alm-tabstrip mt-4">
-                <button id="dialogTabStandardLogin" type="button" data-tab="standard-login" class="is-active">Standard User</button>
-                <button id="dialogTabAdminLogin" type="button" data-tab="admin-login">Admin Login</button>
+                <button id="dialogTabStandardLogin" type="button" data-tab="standard-login" class="is-active">Login</button>
                 <button id="dialogTabCreateAccount" type="button" data-tab="create-account">Create Account</button>
             </div>
 
@@ -71,7 +70,7 @@
                         <label class="alm-field-label">Password</label>
                         <input id="standardPassword" type="password" placeholder="••••••••" class="alm-input">
                     </div>
-                    <button type="submit" class="alm-btn w-full" style="background:var(--ink);">Standard User Login</button>
+                    <button type="submit" class="alm-btn w-full" style="background:var(--ink);">Login</button>
                     <p id="standardLoginStatus" class="hidden text-sm font-medium text-center"></p>
                     <p class="text-center"><button type="button" class="alm-link" style="background:none;border:none;cursor:pointer;font:inherit;" onclick="sendPasswordReset('standard')">Forgot password?</button></p>
                 </form>
@@ -87,6 +86,10 @@
                     <button type="submit" class="alm-btn">Submit Request</button>
                     <p id="accountRequestStatus" class="hidden text-sm font-medium"></p>
                 </form>
+            </div>
+
+            <div class="alm-admin-toggle-row">
+                <button id="dialogTabAdminLogin" type="button" data-tab="admin-login" class="alm-admin-toggle">Admin login</button>
             </div>
         </div>
 
@@ -2090,13 +2093,13 @@
                 const sessionRole = await resolveAccountRole(data.user.email, data.user.id);
                 if (isAdminLogin && sessionRole !== 'admin') {
                     await _supabase.auth.signOut();
-                    switchLoginTabWithHint('standard-login', 'That looks like a standard account. Please use the Standard User login instead.');
+                    switchLoginTabWithHint('standard-login', 'That looks like a standard account. Please use the regular Login instead.');
                     status.classList.add('hidden');
                     return;
                 }
                 if (!isAdminLogin && sessionRole === 'admin') {
                     await _supabase.auth.signOut();
-                    switchLoginTabWithHint('admin-login', 'That is an admin account. Please use the Admin Login instead.');
+                    switchLoginTabWithHint('admin-login', 'That is an admin account. Please use Admin Login instead.');
                     status.classList.add('hidden');
                     return;
                 }
