@@ -2726,20 +2726,28 @@ body:not([data-theme]) .almanac {
 .almanac .alm-tabstrip button.is-active { background: var(--alm-invert-bg); color: var(--alm-invert-fg); }
 .almanac .alm-tabstrip button.is-active:hover { background: var(--alm-invert-bg); }
 
-/* Discreet admin-login toggle: invisible until hovered/focused (or while active) */
-.almanac .alm-admin-toggle-row { display: flex; justify-content: center; margin-top: 1.25rem; }
+/* Discreet admin-login toggle: pinned to the login box's bottom-right corner
+   so it takes no layout space (no gap under "Forgot password?"). Hidden until
+   the login box is hovered/focused, full strength when hovered directly. */
+#loginContainer { position: relative; }
+.almanac .alm-admin-toggle-row {
+  position: absolute; right: 0.4rem; bottom: 0.3rem;
+  margin: 0;
+}
 .almanac .alm-admin-toggle {
   background: none; border: none; cursor: pointer;
   font-family: var(--font-mono);
   font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--ink-soft);
-  padding: 0.35rem 0.6rem;
+  padding: 0.25rem 0.5rem;
   opacity: 0;
   transition: opacity 0.2s ease;
 }
+.almanac #loginContainer:hover .alm-admin-toggle,
+.almanac #loginContainer:focus-within .alm-admin-toggle { opacity: 0.55; }
 .almanac .alm-admin-toggle:hover,
 .almanac .alm-admin-toggle:focus-visible,
-.almanac .alm-admin-toggle.is-active { opacity: 0.75; }
+.almanac .alm-admin-toggle.is-active { opacity: 1; transform: none; filter: none; }
 
 .almanac .alm-banner {
   display: flex; flex-wrap: wrap; gap: 1rem;
